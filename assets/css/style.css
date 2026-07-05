@@ -1,0 +1,127 @@
+/* assets/css/style.css */
+
+/* --- Estilos Generales y del Index --- */
+.hero-section {
+    background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('../img/hotel-bg.jpg');
+    background-size: cover;
+    height: 400px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+/* assets/css/style.css */
+
+.search-bar {
+    background-color: #198754; /* El verde de tu hotel */
+    padding: 2rem;
+    border-radius: 12px;
+    
+    /* ESTO ES LO QUE HACE QUE FLOTE SOBRE LA IMAGEN */
+    position: relative;
+    margin-top: -80px; /* Ajusta este número: -100px sube más, -50px sube menos */
+    z-index: 100;      /* Valor alto para que el carrusel no lo tape */
+    
+    /* Opcional: Un borde sutil y sombra para que resalte sobre la foto */
+    border: 5px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3) !important;
+}
+
+/* Ajuste para que en celulares no tape todo el texto del carrusel */
+@media (max-width: 768px) {
+    .search-bar {
+        margin-top: -30px; 
+        padding: 1.5rem;
+    }
+}
+
+/* --- Estilos de Habitaciones --- */
+.habitacion-card { transition: transform 0.2s; cursor: pointer; }
+.habitacion-card:hover { transform: scale(1.05); }
+/* ==========================================================================
+   MODIFICACIÓN: Estados de las Habitaciones para el Cliente
+   ========================================================================== */
+
+/* Cuando la habitación está DISPONIBLE (Verde elegante y suave) */
+.bg-disponible { 
+    background-color: #e8f5e9 !important; /* Verde pastel de fondo */
+    border-left: 5px solid #198754 !important; /* Barra lateral verde fuerte */
+    color: #1b5e20 !important; /* Texto verde oscuro legible */
+}
+
+/* Cuando la habitación está OCUPADA / RESERVADA (Rojo suave y deshabilitado) */
+.bg-ocupado { 
+    background-color: #ffebee !important; /* Rojo pastel de fondo */
+    border-left: 5px solid #dc3545 !important; /* Barra lateral roja fuerte */
+    color: #c62828 !important; /* Texto rojo oscuro legible */
+    opacity: 0.65; /* Se ve ligeramente opaca para indicar bloqueo */
+    cursor: not-allowed !important; /* El puntero del mouse cambia a señal de prohibido */
+    pointer-events: none; /* Bloquea por completo cualquier click */
+}
+
+/* Forzar que los iconos de las puertas y textos hereden el color correcto del estado */
+.bg-disponible i, .bg-disponible h5, .bg-disponible span, .bg-disponible small {
+    color: #1b5e20 !important;
+}
+
+.bg-ocupado i, .bg-ocupado h5, .bg-ocupado span, .bg-ocupado small {
+    color: #c62828 !important;
+}
+
+/* Animación suave al pasar el mouse por encima (solo afectará a las disponibles gracias al enlace <a>) */
+.text-decoration-none:hover .habitacion-card.bg-disponible {
+    transform: translateY(-5px) scale(1.02);
+    box-shadow: 0 8px 20px rgba(25, 135, 84, 0.2) !important;
+}
+.piso-header { border-left: 5px solid #198754; padding-left: 15px; margin: 30px 0 20px; }
+
+/* --- Estilos de Contacto --- */
+.single-contact-info { text-align: center; padding: 30px; background: #fff; box-shadow: 0 0 10px rgba(0,0,0,0.1); border-radius: 10px; margin-bottom: 30px; }
+.single-contact-info i { font-size: 40px; color: #ffc107; }
+.contact-wrap { background: #fff; padding: 40px; border-radius: 10px; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+
+/* --- Estilos del Logo (el que hicimos antes) --- */
+.navbar-logo-custom {
+    height: 60px;
+    width: auto;
+}
+
+/* Ajuste para las imágenes del Hero */
+.hero-img {
+    height: 500px; /* Ajusta la altura que desees */
+    object-fit: cover; /* Esto evita que la imagen se estire feo */
+}
+
+/* Capa oscura para que el texto blanco se lea bien */
+.overlay-dark {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5); /* Oscurece la imagen un 50% */
+    z-index: 1;
+}
+
+/* Asegurar que el texto esté por encima de la capa oscura */
+.carousel-caption {
+    z-index: 2;
+    bottom: 0 !important; /* Centrado vertical con flex */
+}
+
+/* Animación suave entre fotos */
+.carousel-fade .carousel-item {
+    transition-property: opacity;
+}
+
+.btn-metodo {
+    transition: all 0.2s ease;
+    border: 2px solid #dee2e6;
+}
+.btn-metodo:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+#camposAdicionales .form-control:focus {
+    border-color: #0d6efd;
+    box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.1);
+}
